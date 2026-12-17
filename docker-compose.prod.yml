@@ -1,5 +1,13 @@
+# Limit Docker stdout/stderr logs for each service.
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "3"
+
 services:
   caddy:
+    logging: *default-logging
     image: caddy:2-alpine
     env_file:
       - stack.env
@@ -19,6 +27,7 @@ services:
 
   # Build locally on the VM; no Docker Hub application image is required.
   laravel:
+    logging: *default-logging
     build:
       context: .
       dockerfile: Dockerfile
@@ -42,6 +51,7 @@ services:
     restart: unless-stopped
 
   queue-worker:
+    logging: *default-logging
     build:
       context: .
       dockerfile: Dockerfile
@@ -58,6 +68,7 @@ services:
     restart: unless-stopped
 
   inertia-ssr:
+    logging: *default-logging
     build:
       context: .
       dockerfile: Dockerfile
@@ -71,6 +82,7 @@ services:
     restart: unless-stopped
 
   postgres:
+    logging: *default-logging
     image: postgres:16-alpine
     env_file:
       - stack.env
@@ -90,6 +102,7 @@ services:
     restart: unless-stopped
 
   typesense:
+    logging: *default-logging
     image: typesense/typesense:28.0
     env_file:
       - stack.env
@@ -104,6 +117,7 @@ services:
     restart: unless-stopped
 
   redis:
+    logging: *default-logging
     image: redis:7.4.4-alpine
     volumes:
       - redis:/data
